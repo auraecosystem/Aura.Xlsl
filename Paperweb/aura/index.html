@@ -853,6 +853,15 @@ npm run dev
       return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(num);
     }
 
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function renderPreview() {
       const layout = document.getElementById("layoutSelect").value;
       const mrr = Number(document.getElementById("mrrValueInput").value) || 0;
@@ -874,32 +883,32 @@ npm run dev
           <div class="grid sm:grid-cols-3 gap-3">
             <div class="rounded-xl border border-slate-800/80 bg-slate-950/90 p-3 flex flex-col gap-1.5">
               <div class="text-[0.7rem] font-semibold text-slate-400 uppercase tracking-wide">Total MRR</div>
-              <div class="text-xl font-semibold tracking-tight text-slate-50">${formatCurrency(mrr)}</div>
-              <div class="text-[0.65rem] text-slate-400">bound to <span class="text-cyan-300 font-semibold">${mrrCell}</span></div>
+              <div class="text-xl font-semibold tracking-tight text-slate-50">${escapeHtml(formatCurrency(mrr))}</div>
+              <div class="text-[0.65rem] text-slate-400">bound to <span class="text-cyan-300 font-semibold">${escapeHtml(mrrCell)}</span></div>
             </div>
             <div class="rounded-xl border border-slate-800/80 bg-slate-950/90 p-3 flex flex-col gap-1.5">
               <div class="text-[0.7rem] font-semibold text-slate-400 uppercase tracking-wide">Active users</div>
-              <div class="text-xl font-semibold tracking-tight text-slate-50">${users.toLocaleString()}</div>
-              <div class="text-[0.65rem] text-slate-400">bound to <span class="text-cyan-300 font-semibold">${usersCell}</span></div>
+              <div class="text-xl font-semibold tracking-tight text-slate-50">${escapeHtml(users.toLocaleString())}</div>
+              <div class="text-[0.65rem] text-slate-400">bound to <span class="text-cyan-300 font-semibold">${escapeHtml(usersCell)}</span></div>
             </div>
             <div class="rounded-xl border border-slate-800/80 bg-slate-950/90 p-3 flex flex-col gap-1.5">
               <div class="text-[0.7rem] font-semibold text-slate-400 uppercase tracking-wide">Churn rate</div>
-              <div class="text-xl font-semibold tracking-tight text-slate-50">${churn.toFixed(1)}%</div>
-              <div class="text-[0.65rem] text-slate-400">bound to <span class="text-cyan-300 font-semibold">${churnCell}</span></div>
+              <div class="text-xl font-semibold tracking-tight text-slate-50">${escapeHtml(churn.toFixed(1))}%</div>
+              <div class="text-[0.65rem] text-slate-400">bound to <span class="text-cyan-300 font-semibold">${escapeHtml(churnCell)}</span></div>
             </div>
           </div>
           <div class="rounded-xl border border-slate-800/80 bg-slate-950/90 p-3 text-[0.7rem] text-slate-300">
             <div class="flex items-center justify-between mb-2">
               <span class="font-semibold text-slate-200">Binding summary</span>
-              <span class="text-slate-500">source: ${range}</span>
+              <span class="text-slate-500">source: ${escapeHtml(range)}</span>
             </div>
             <pre class="bg-slate-950 border border-slate-800/80 rounded-lg px-2.5 py-2 overflow-x-auto">
 {
-  "range": "${range}",
+  "range": "${escapeHtml(range)}",
   "bindings": {
-    "mrr": "${mrrCell}",
-    "active_users": "${usersCell}",
-    "churn_rate": "${churnCell}"
+    "mrr": "${escapeHtml(mrrCell)}",
+    "active_users": "${escapeHtml(usersCell)}",
+    "churn_rate": "${escapeHtml(churnCell)}"
   }
 }
             </pre>
@@ -919,25 +928,25 @@ npm run dev
               <tbody>
                 <tr class="border-b border-slate-800/80">
                   <td class="px-2 py-1.5 text-slate-200">Total MRR</td>
-                  <td class="px-2 py-1.5">${formatCurrency(mrr)}</td>
-                  <td class="px-2 py-1.5 text-cyan-300 font-semibold">${mrrCell}</td>
+                  <td class="px-2 py-1.5">${escapeHtml(formatCurrency(mrr))}</td>
+                  <td class="px-2 py-1.5 text-cyan-300 font-semibold">${escapeHtml(mrrCell)}</td>
                 </tr>
                 <tr class="border-b border-slate-800/80">
                   <td class="px-2 py-1.5 text-slate-200">Active users</td>
-                  <td class="px-2 py-1.5">${users.toLocaleString()}</td>
-                  <td class="px-2 py-1.5 text-cyan-300 font-semibold">${usersCell}</td>
+                  <td class="px-2 py-1.5">${escapeHtml(users.toLocaleString())}</td>
+                  <td class="px-2 py-1.5 text-cyan-300 font-semibold">${escapeHtml(usersCell)}</td>
                 </tr>
                 <tr>
                   <td class="px-2 py-1.5 text-slate-200">Churn rate</td>
-                  <td class="px-2 py-1.5">${churn.toFixed(1)}%</td>
-                  <td class="px-2 py-1.5 text-cyan-300 font-semibold">${churnCell}</td>
+                  <td class="px-2 py-1.5">${escapeHtml(churn.toFixed(1))}%</td>
+                  <td class="px-2 py-1.5 text-cyan-300 font-semibold">${escapeHtml(churnCell)}</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p class="text-[0.7rem] text-slate-400">
             This is a minimal stand‑in for a full Aura Paperweb table view rendering bindings from
-            <span class="text-slate-200 font-semibold">${range}</span>.
+            <span class="text-slate-200 font-semibold">${escapeHtml(range)}</span>.
           </p>
         `;
       } else {
@@ -945,11 +954,11 @@ npm run dev
           <div class="rounded-xl border border-slate-800/80 bg-slate-950/90 p-3 space-y-2">
             <div class="text-xs font-semibold text-slate-200">Summary snapshot</div>
             <p class="text-sm font-medium text-slate-300">
-              ${formatCurrency(mrr)} MRR with ${users.toLocaleString()} active users and
-              ${churn.toFixed(1)}% 30‑day churn.
+              ${escapeHtml(formatCurrency(mrr))} MRR with ${escapeHtml(users.toLocaleString())} active users and
+              ${escapeHtml(churn.toFixed(1))}% 30‑day churn.
             </p>
             <p class="text-[0.7rem] text-slate-400">
-              Bound from <span class="text-cyan-300 font-semibold">${range}</span> via
+              Bound from <span class="text-cyan-300 font-semibold">${escapeHtml(range)}</span> via
               <span class="text-slate-200 font-semibold">Aura.PAPERWEB.PAGE()</span> configuration.
             </p>
           </div>

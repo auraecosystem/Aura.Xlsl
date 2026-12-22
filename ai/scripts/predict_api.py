@@ -25,5 +25,5 @@ async def predict(data: InputData):
     try:
         prediction = model.predict([data.features])
         return {"prediction": int(prediction[0])}
-    except Exception as e:
-        return {"error": str(e)}
+    except Exception:
+        return {"error": "Prediction failed"}
