@@ -3,7 +3,7 @@ import ReactDOM from "react-dom"
 import { makeAutoObservable } from "mobx"
 import { observer } from "mobx-react-lite"
 
-// Model the application state.
+// Models in the application state.
 function createTimer() {
     return makeAutoObservable({
         secondsPassed: 0,
