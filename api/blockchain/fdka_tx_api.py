@@ -37,5 +37,5 @@ def track_transaction(req: TxRequest):
             "status": "Success" if receipt["status"] == 1 else "Failed",
             "confirmations": w3.eth.block_number - tx["blockNumber"]
         }
-    except Exception as e:
-        return {"error": str(e)}
+    except Exception:
+        return {"error": "Unable to track transaction"}
