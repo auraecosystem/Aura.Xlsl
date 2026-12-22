@@ -90,7 +90,7 @@ function renderTable() {
         const tr = document.createElement('tr');
         Object.keys(row).forEach(col => {
             const td = document.createElement('td');
-            td.innerHTML = row[col];
+            td.textContent = row[col];
             tr.appendChild(td);
         });
         tbody.appendChild(tr);
