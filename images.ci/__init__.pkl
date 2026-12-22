@@ -1,15 +1,3 @@
-source "azure-arm" "ubuntu" {
-  subscription_id = "xxxx"
-  managed_image_name = "ubuntu24-custom"
-}
-
-build {
-  sources = ["source.azure-arm.ubuntu"]
-
-  provisioner "shell" {
-    inline = [
-      "apt update",
-      "apt install -y nginx docker.io"
-    ]
-  }
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:ef9bec65a5e020559a28ee3dcf37eaa308f45797df8a8ffd59718b91d68969d8
+size 260
