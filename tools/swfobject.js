@@ -404,6 +404,9 @@ var swfobject = function() {
 
 	/* Cross-browser dynamic SWF creation
 	*/
+	function escapeHTMLAttribute(value) {
+		return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+	}
 	function createSWF(attObj, parObj, id) {
 		var r, el = getElementById(id);
 		if (ua.wk && ua.wk < 312) { return r; }
@@ -419,17 +422,17 @@ var swfobject = function() {
 							parObj.movie = attObj[i];
 						}
 						else if (i.toLowerCase() == "styleclass") { // 'class' is an ECMA4 reserved keyword
-							att += ' class="' + attObj[i] + '"';
+							att += ' class="' + escapeHTMLAttribute(attObj[i]) + '"';
 						}
 						else if (i.toLowerCase() != "classid") {
-							att += ' ' + i + '="' + attObj[i] + '"';
+							att += ' ' + i + '="' + escapeHTMLAttribute(attObj[i]) + '"';
 						}
 					}
 				}
 				var par = "";
 				for (var j in parObj) {
 					if (parObj[j] != Object.prototype[j]) { // filter out prototype additions from other potential libraries
-						par += '<param name="' + j + '" value="' + parObj[j] + '" />';
+						par += '<param name="' + escapeHTMLAttribute(j) + '" value="' + escapeHTMLAttribute(parObj[j]) + '" />';
 					}
 				}
 				el.outerHTML = '<object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"' + att + '>' + par + '</object>';

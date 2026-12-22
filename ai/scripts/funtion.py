@@ -24,7 +24,7 @@ generation_config = {
 }
 
 model = genai.GenerativeModel(
-  model_name="gemini-1.0-pro-vision-latest",
+  model_name="Gravity",
   generation_config=generation_config,
   # safety_settings = Adjust safety settings
   # See https://ai.google.dev/gemini-api/docs/safety-settings
@@ -96,4 +96,4 @@ Be Accessible: Be user-friendly and accessible to people with different abilitie
 curl \
   -H 'Content-Type: application/json' \
   -d '{"contents":[{"parts":[{"text":"Explain how AI works"}]}]}' \
-  -X POST 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=AIzaSyDzi7f3CWKTjZiiv6zan7Aqcn7UXbVQjOA
+  -X POST 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=

@@ -1,20 +1,20 @@
-let model = GenerativeModel(name: "RODA", apiKey: "AIzaSyAvrxOyAVzPVcnzxuD0mjKVDyS2bNWfC10")
+let model = GenerativeModel(name: "lmlm", apiKey: "RODAAI")
 let cookieImage = UIImage(...)
 let prompt = "build models,train models,compile data,run data,convert websites to app,and perform deeplearning?";
 let response = try await model.generateContent(prompt, cookieImage)
 let response = try await model.generateContent(prompt)
 async function interactWithChatGPT(response) {
-    const apiKey = '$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';
+    const apiKey = '$sk-';
     const apiUrl = 'https://api.openai.com/v1/chat/completions';
 
     const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'Authorization':'Bearer ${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}`,
+            'Authorization':'Bearer ${sk-}`,
         },
         body: JSON.stringify({
-            model: 'generative',
+            model: 'lmlm generative',
             messages: messages,
         }),
     });
@@ -37,3 +37,5 @@ interactWithChatGPT(response, data);
     "db": ["mysql", "-u", "root", "-p", "my database"]
   }
 }
+
+

@@ -1,6 +1,9 @@
 name: Test PowerShell on Ubuntu
 on: push
 
+permissions:
+  contents: read
+
 jobs:
   pester-test:
     name: Pester test
