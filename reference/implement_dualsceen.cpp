@@ -1,6 +1,3 @@
-:Dual-Screen Shell with Per-Tab External Content
-
-```cpp
 using System;
 using UIKit;
 using Xamarin.Forms;
@@ -116,39 +113,3 @@ namespace YourApp.iOS.Renderers
         }
     }
 }
-```
-⸻
-
-How It Works
-	1.	External Display Detection:
-Listens for UIScreen.DidConnectNotification and DidDisconnectNotification.
-	2.	Per-Tab External Pages:
-	•	externalPages array holds a separate UIViewController for each tab.
-	•	You can customize each page with metrics, charts, videos, or custom controls.
-	3.	Switch External Content:
-	•	Call SwitchExternalTab(index) whenever the main Shell tab changes.
-	•	The external display updates to match the selected tab’s content or show entirely different content.
-	4.	Dynamic Blur on Main Tab Bar:
-	•	Still supports glass/frosted tab bar with dynamic transparency on the main screen.
-
-⸻
-
-Usage Example
-
-// When tab changes
-Shell.Current.CurrentItemChanged += (s, e) =>
-{
-    var renderer = (PerTabDualScreenRenderer)Shell.Current.GetRenderer();
-    renderer?.SwitchExternalTab(Shell.Current.CurrentItem.Stack.IndexOf(Shell.Current.CurrentItem.CurrentItem));
-};
-
-// Scroll effect
-void OnScrollChanged(object sender, ScrolledEventArgs e)
-{
-    var scrollOffset = (float)Math.Min(1.0, e.ScrollY / 200);
-    var renderer = (PerTabDualScreenRenderer)Shell.Current.GetRenderer();
-    renderer?.OnScroll(scrollOffset);
-}
-
-
-⸻
