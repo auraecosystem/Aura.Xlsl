@@ -1,5 +1,5 @@
-docker image push --all-tags registry-host:5000/myname/myimage
 
+docker image push --all-tags registry-host:5000/myname/myimage
 The push refers to repository [registry-host:5000/myname/myimage]
 195be5f8be1d: Pushed
 latest: digest: sha256:edafc0a0fb057813850d1ba44014914ca02d671ae247107ca70c94db686e7de6 size: 4527
