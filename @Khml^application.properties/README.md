@@ -80,3 +80,8 @@ PRIORITIZED EXECUTION
 - A high `I_n` improves priority.
 - A high `R_t` reduces priority because dependencies or bottlenecks can block execution.
 - `S_m` provides a single score for balancing impact against risk.
+
+Completed and merged directly on `main`.
+
+Commit: [`b9a3c12f479788365d15fe18d2bc3cd425a89451`](https://github.com/auraecosystem/Aura.Xlsl/commit/b9a3c12f479788365d15fe18d2bc3cd425a89451)  
+Dashboard: [`@Khml^application.properties/README.md`](https://github.com/auraecosystem/Aura.Xlsl/blob/main/%40Khml%5Eapplication.properties/README.md)
